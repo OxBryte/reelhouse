@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "services/*"
   ],
   "packageManager": "npm@10.9.3",
   "scripts": {
@@ -14,7 +15,9 @@
     "test": "turbo run test",
     "check": "turbo run lint typecheck test",
     "db:generate": "npm run generate -w @reelhouse/db",
-    "db:migrate": "npm run migrate -w @reelhouse/db"
+    "db:migrate": "npm run migrate -w @reelhouse/db",
+    "worker": "npm start -w @reelhouse/transcoder",
+    "jobs": "npm run jobs -w @reelhouse/transcoder --"
   },
   "engines": {
     "node": ">=20.9"

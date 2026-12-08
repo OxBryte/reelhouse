@@ -1,4 +1,5 @@
-import { boolean, index, integer, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { bigint, boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -63,3 +64,77 @@ export const progress = pgTable(
   },
   (t) => [primaryKey({ columns: [t.profileId, t.titleId] })],
 );
+
+// ---------------------------------------------------------------- video pipeline
+
+export type MediaStatus = "queued" | "processing" | "ready" | "failed";
+export type JobStatus = "queued" | "running" | "done" | "failed";
+
+export type StoredRendition = { name: string; width: number; height: number; videoKbps: number; audioKbps: number };
+
+/** What's been made for a title. One row per title; the files live in media storage. */
+export const mediaAssets = pgTable("media_assets", {
+  titleId: text("title_id").primaryKey(),
+  status: text("status").$type<MediaStatus>().notNull().default("queued"),
+  renditions: jsonb("renditions").$type<StoredRendition[]>().notNull().default([]),
+  duration: real("duration"),
+  thumbnails: boolean("thumbnails").notNull().default(false),
+  bytes: bigint("bytes", { mode: "number" }),
+  /** Bumped on every successful run, so caches and links never mix two versions. */
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Work queue for the transcoder. Workers claim rows with FOR UPDATE SKIP LOCKED, so any
+ * number of them can share the table without a separate queue service.
+ */
+export const transcodeJobs = pgTable(
+  "transcode_jobs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    titleId: text("title_id").notNull(),
+    status: text("status").$type<JobStatus>().notNull().default("queued"),
+    step: text("step"),
+    /** 0..1 */
+    progress: real("progress").notNull().default(0),
+    attempts: integer("attempts").notNull().default(0),
+    maxAttempts: integer("max_attempts").notNull().default(3),
+    error: text("error"),
+    runAfter: timestamp("run_after", { withTimezone: true }).notNull().defaultNow(),
+    lockedBy: text("locked_by"),
+    /** Refreshed while a worker is busy; a stale one means the worker died. */
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("transcode_jobs_ready_idx").on(t.status, t.runAfter),
+    // One live job per title.
+    uniqueIndex("transcode_jobs_one_live_idx").on(t.titleId).where(sql`${t.status} in ('queued', 'running')`),
+  ],
+);
+
+export const subtitleTracks = pgTable(
+  "subtitle_tracks",
+  {
+    titleId: text("title_id").notNull(),
+    lang: text("lang").notNull(),
+    label: text("label").notNull(),
+    /** Machine-made transcript, shown with "(auto)". */
+    auto: boolean("auto").notNull().default(false),
+    file: text("file").notNull(),
+    source: text("source").$type<"archive" | "upload">().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.titleId, t.lang, t.auto] })],
+);
+
+export const titleMarkers = pgTable("title_markers", {
+  titleId: text("title_id").primaryKey(),
+  introStart: real("intro_start"),
+  introEnd: real("intro_end"),
+  creditsStart: real("credits_start"),
+  /** "auto" rows may be replaced by the worker; "manual" ones never are. */
+  source: text("source").$type<"auto" | "manual">().notNull().default("auto"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

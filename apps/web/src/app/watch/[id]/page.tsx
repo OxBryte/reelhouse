@@ -4,6 +4,7 @@ import { Player } from "@/components/player";
 import { filmsFor, getFilm, similarFilms } from "@reelhouse/core/catalog";
 import { requireProfile } from "@/lib/session";
 import { getTitleState } from "@/lib/titles";
+import { getStream } from "@/lib/media";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ showtime?: string; next?: string | string[] }> };
 
@@ -17,7 +18,7 @@ export default async function Watch({ params, searchParams }: Props) {
   const allowed = filmsFor(profile.kids);
   const film = allowed.find((f) => f.id === id);
   if (!film) notFound();
-  const state = await getTitleState(profile.id, id);
+  const [state, stream] = await Promise.all([getTitleState(profile.id, id), getStream(id)]);
   const inShow = query.showtime === "1";
   const queue = inShow && typeof query.next === "string"
     ? query.next.split(",").slice(0, 5).flatMap((q) => allowed.find((f) => f.id === q && f.id !== id) ?? [])
@@ -25,7 +26,7 @@ export default async function Watch({ params, searchParams }: Props) {
   const slim = (f: typeof film) => ({ id: f.id, name: f.name, duration: f.duration, backdrop: f.backdrop });
   return (
     <Player
-      key={id} film={{ ...slim(film), video: film.video }}
+      key={id} film={{ ...slim(film), video: film.video }} stream={stream}
       // A Showtime promises an end time, so its films always run from the start.
       resumeAt={inShow ? 0 : state.position}
       showtime={inShow} queue={(inShow ? queue : similarFilms(film, profile.kids, 1)).map(slim)}

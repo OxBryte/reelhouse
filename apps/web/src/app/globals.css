@@ -60,3 +60,13 @@ input[type="range"].scrub {
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Subtitles: plain white text with a soft shadow. The player moves them above its controls. */
+video::cue {
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: clamp(1.1rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  text-shadow: 0 0 6px #000, 0 2px 3px #000;
+}

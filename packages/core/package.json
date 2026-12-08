@@ -9,7 +9,8 @@
     "./format": "./src/format.ts",
     "./lineup": "./src/lineup.ts",
     "./types": "./src/types.ts",
-    "./films.json": "./src/data/films.json"
+    "./films.json": "./src/data/films.json",
+    "./media": "./src/media.ts"
   },
   "scripts": {
     "test": "vitest run",
