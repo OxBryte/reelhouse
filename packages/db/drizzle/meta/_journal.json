@@ -15,6 +15,20 @@
       "when": 1796698849571,
       "tag": "0001_salty_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796709036021,
+      "tag": "0002_minor_madrox",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796709074815,
+      "tag": "0003_sticky_omega_sentinel",
+      "breakpoints": true
     }
   ]
 }

@@ -41,6 +41,7 @@ Turborepo runs tasks across all of them:
 | `npm run worker` | Start the video worker |
 | `npm run jobs -- add charge spring` | Queue films for conversion (`all` for every film) |
 | `npm run jobs -- list` | Show recent conversion jobs |
+| `npm run make-admin -- <email>` | Give an account access to the studio (`--remove` to take it away) |
 
 Rebuilding the film list from the Internet Archive needs ffmpeg:
 `npm run catalog:probe -w @reelhouse/core`, then `npm run catalog:publish -w @reelhouse/core`.
@@ -80,6 +81,17 @@ The site serves those files through `/media/<film>/<token>/...`, where the token
 `MEDIA_SECRET` and expires after 6 to 12 hours. Films that haven't been converted still play from the Archive.
 
 In the player: **c** cycles subtitles, **s** skips the intro, **i** shows playback stats.
+
+## The studio
+
+Admins get a **Studio** link in the account menu (`/studio`). Everyone else gets a 404 there.
+
+- **Overview**: streaming coverage, storage, plays per day, most watched, workers online.
+- **Library**: every film with its stream status, qualities, subtitles and markers. Select films to convert them.
+- **Film editor**: set Skip Intro and credits times from a preview player, or go back to what the worker
+  detected. Upload `.srt` or `.vtt` subtitles, which survive later conversions.
+- **Conversions**: live progress, cancel and retry. Workers check in every few seconds, so you can see who's online.
+- **Activity**: every change, who made it, and when.
 
 ## Before a public launch
 

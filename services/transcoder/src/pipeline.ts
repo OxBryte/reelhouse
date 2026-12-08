@@ -66,11 +66,11 @@ export async function processJob(job: Job, deps: { db: Db; storage: Storage; rep
 
     await db.transaction(async (tx) => {
       await tx.insert(mediaAssets).values({
-        titleId: film.id, status: "ready", duration: source.duration, thumbnails: true, bytes, revision,
+        titleId: film.id, status: "ready", duration: source.duration, thumbnails: true, bytes, revision, detected: markers,
         renditions: renditions.map(({ name, width, height, videoKbps, audioKbps }) => ({ name, width, height, videoKbps, audioKbps })),
       }).onConflictDoUpdate({
         target: mediaAssets.titleId,
-        set: { status: "ready", duration: source.duration, thumbnails: true, bytes, revision, updatedAt: new Date(),
+        set: { status: "ready", duration: source.duration, thumbnails: true, bytes, revision, detected: markers, updatedAt: new Date(),
           renditions: sql`excluded.renditions` },
       });
       // Archive subtitles are replaced; uploads from the admin studio are kept.

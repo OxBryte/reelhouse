@@ -7,8 +7,12 @@ export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
+  /** "admin" can open the studio. Grant it with `npm run make-admin -- <email>`. */
+  role: text("role").$type<Role>().notNull().default("viewer"),
   createdAt: createdAt(),
 });
+
+export type Role = "viewer" | "admin";
 
 export const sessions = pgTable(
   "sessions",
@@ -68,7 +72,7 @@ export const progress = pgTable(
 // ---------------------------------------------------------------- video pipeline
 
 export type MediaStatus = "queued" | "processing" | "ready" | "failed";
-export type JobStatus = "queued" | "running" | "done" | "failed";
+export type JobStatus = "queued" | "running" | "done" | "failed" | "cancelled";
 
 export type StoredRendition = { name: string; width: number; height: number; videoKbps: number; audioKbps: number };
 
@@ -82,6 +86,8 @@ export const mediaAssets = pgTable("media_assets", {
   bytes: bigint("bytes", { mode: "number" }),
   /** Bumped on every successful run, so caches and links never mix two versions. */
   revision: integer("revision").notNull().default(0),
+  /** What the worker found on its own, kept so the studio can undo manual marker edits. */
+  detected: jsonb("detected").$type<{ introStart: number | null; introEnd: number | null; creditsStart: number | null }>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -115,6 +121,15 @@ export const transcodeJobs = pgTable(
   ],
 );
 
+/** Each worker checks in while it runs, so the studio can show who's online and what they're doing. */
+export const transcodeWorkers = pgTable("transcode_workers", {
+  id: text("id").primaryKey(),
+  encoder: text("encoder").notNull(),
+  jobId: uuid("job_id"),
+  startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+  seenAt: timestamp("seen_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const subtitleTracks = pgTable(
   "subtitle_tracks",
   {
@@ -138,3 +153,20 @@ export const titleMarkers = pgTable("title_markers", {
   source: text("source").$type<"auto" | "manual">().notNull().default("auto"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// ---------------------------------------------------------------- studio
+
+/** Every change made in the studio: who, what, and to which title. */
+export const studioAudit = pgTable(
+  "studio_audit",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    email: text("email").notNull(),
+    action: text("action").notNull(),
+    titleId: text("title_id"),
+    detail: jsonb("detail").$type<Record<string, unknown>>(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("studio_audit_created_idx").on(t.createdAt), index("studio_audit_title_idx").on(t.titleId)],
+);

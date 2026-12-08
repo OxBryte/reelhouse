@@ -17,7 +17,8 @@
     "db:generate": "npm run generate -w @reelhouse/db",
     "db:migrate": "npm run migrate -w @reelhouse/db",
     "worker": "npm start -w @reelhouse/transcoder",
-    "jobs": "npm run jobs -w @reelhouse/transcoder --"
+    "jobs": "npm run jobs -w @reelhouse/transcoder --",
+    "make-admin": "npm run make-admin -w @reelhouse/db --"
   },
   "engines": {
     "node": ">=20.9"

@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import * as schema from "./schema";
 
 export { schema };
+export { cancelTranscode, enqueueTranscodes, JOBS_CHANNEL } from "./jobs";
 export type Db = ReturnType<typeof createDb>;
 
 /** One pool per process. Apps wrap this so hot reload doesn't open a new pool each time. */

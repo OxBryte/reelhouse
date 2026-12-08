@@ -201,7 +201,7 @@ export function cueAt<T extends { start: number; end: number }>(cues: T[], t: nu
 
 // ---------------------------------------------------------------- languages
 
-const LANGUAGES: Record<string, string> = {
+export const LANGUAGES: Record<string, string> = {
   en: "English", es: "Español", fr: "Français", it: "Italiano", de: "Deutsch", pt: "Português",
   nl: "Nederlands", ru: "Русский", ja: "日本語", zh: "中文", ko: "한국어", pl: "Polski", cs: "Čeština",
 };

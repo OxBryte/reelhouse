@@ -37,6 +37,7 @@ async function work(job: Job) {
     if (Date.now() - last < 2000 && progress < 1) return;
     last = Date.now();
     if (!(await queue.heartbeat(job, step, progress))) controller.abort();
+    await queue.checkIn(env.encoder, job.id).catch(() => {});
   };
   const started = Date.now();
   try {
@@ -71,10 +72,12 @@ async function main() {
       const n = await queue.recoverStale(env.staleAfterSec);
       if (n) log.warn("requeued abandoned jobs", { count: n });
     }
+    await queue.checkIn(env.encoder, null).catch(() => {});
     const job = await queue.claim().catch((e: Error) => (log.error("claim failed", { error: e.message }), null));
     if (job) await work(job);
     else await idle();
   }
+  await queue.checkOut().catch(() => {});
   await listener?.end();
   process.exit(0);
 }

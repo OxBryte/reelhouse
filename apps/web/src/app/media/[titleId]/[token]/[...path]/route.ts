@@ -25,7 +25,8 @@ export async function GET(req: Request, { params }: Ctx) {
   const type = TYPES[path.extname(parts.at(-1)!)];
   if (!type) return new Response("Not found", { status: 404 });
 
-  const root = path.join(mediaRoot(), titleId, `r${access.revision}`);
+  // Subtitles uploaded in the studio sit beside the revisions, so a reconversion keeps them.
+  const root = parts[0] === "uploads" ? path.join(mediaRoot(), titleId) : path.join(mediaRoot(), titleId, `r${access.revision}`);
   const file = path.join(root, ...parts);
   if (!file.startsWith(root + path.sep)) return new Response("Not found", { status: 404 });
   const stat = await fs.promises.stat(file).catch(() => null);
@@ -34,8 +35,8 @@ export async function GET(req: Request, { params }: Ctx) {
   const headers = new Headers({
     "Content-Type": type,
     "Accept-Ranges": "bytes",
-    // A revision never changes once published, so everything in it can be cached for good.
-    "Cache-Control": "private, max-age=31536000, immutable",
+    // A revision never changes once published, so it can be cached for good. Uploads can be replaced.
+    "Cache-Control": parts[0] === "uploads" ? "private, no-cache" : "private, max-age=31536000, immutable",
     "X-Content-Type-Options": "nosniff",
   });
   const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");

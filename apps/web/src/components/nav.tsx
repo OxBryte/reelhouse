@@ -1,5 +1,5 @@
 "use client";
-import { Bookmark, Clapperboard, Clock, House, LogOut, Search, Users } from "lucide-react";
+import { Bookmark, Clapperboard, Clock, House, LogOut, Search, SlidersHorizontal, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +15,7 @@ const LINKS = [
   { href: "/search", label: "Search", Icon: Search },
 ];
 
-export function Nav({ name, avatar, kids }: { name: string; avatar: number; kids: boolean }) {
+export function Nav({ name, avatar, kids, studio = false }: { name: string; avatar: number; kids: boolean; studio?: boolean }) {
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const [solid, setSolid] = useState(false);
@@ -47,6 +47,7 @@ export function Nav({ name, avatar, kids }: { name: string; avatar: number; kids
           <div className="absolute right-0 top-12 w-52 rounded-sm border border-white/15 bg-black/95 p-2 [&>*]:flex [&>*]:min-h-11 [&>*]:w-full [&>*]:items-center [&>*]:gap-3 [&>*]:rounded-lg [&>*]:px-3">
             <p className="font-semibold">{name}</p>
             <Link href="/profiles" className="hover:bg-curtain"><Users size={18} /> Switch profile</Link>
+            {studio && <Link href="/studio" className="hover:bg-curtain"><SlidersHorizontal size={18} /> Studio</Link>}
             <button onClick={() => signOut()} className="hover:bg-curtain"><LogOut size={18} /> Sign out</button>
           </div>
         </details>

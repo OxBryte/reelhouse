@@ -1,9 +1,10 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "@reelhouse/db";
+import { enqueueTranscodes, JOBS_CHANNEL } from "@reelhouse/db/jobs";
 import { nextRunDelay } from "./queue-policy";
 
 export type Job = { id: string; titleId: string; attempts: number; maxAttempts: number };
-const CHANNEL = "transcode_jobs";
+const CHANNEL = JOBS_CHANNEL;
 
 type Row = { id: string; title_id: string; attempts: number; max_attempts: number };
 const toJob = (r: Row): Job => ({ id: r.id, titleId: r.title_id, attempts: r.attempts, maxAttempts: r.max_attempts });
@@ -12,22 +13,8 @@ export class Queue {
   constructor(private readonly db: Db, private readonly workerId: string) {}
 
   /** Adds jobs, skipping titles that already have one waiting or running. */
-  async enqueue(titleIds: string[]): Promise<string[]> {
-    const added: string[] = [];
-    for (const id of titleIds) {
-      const r = await this.db.execute<{ id: string }>(sql`
-        insert into transcode_jobs (title_id) values (${id})
-        on conflict (title_id) where status in ('queued', 'running') do nothing
-        returning id`);
-      if (r.rows.length) {
-        added.push(id);
-        await this.db.execute(sql`
-          insert into media_assets (title_id, status) values (${id}, 'queued')
-          on conflict (title_id) do update set status = case when media_assets.status = 'ready' then 'ready' else 'queued' end, updated_at = now()`);
-      }
-    }
-    if (added.length) await this.db.execute(sql`select pg_notify(${CHANNEL}, ${added.join(",")})`);
-    return added;
+  enqueue(titleIds: string[]): Promise<string[]> {
+    return enqueueTranscodes(this.db, titleIds);
   }
 
   /** Takes the oldest ready job. SKIP LOCKED lets many workers share the queue safely. */
@@ -53,7 +40,7 @@ export class Queue {
   async complete(job: Job) {
     await this.db.execute(sql`
       update transcode_jobs set status = 'done', step = 'done', progress = 1, finished_at = now(), locked_by = null
-      where id = ${job.id}`);
+      where id = ${job.id} and status = 'running'`);
   }
 
   /** Retries later with backoff, or gives up once attempts run out. */
@@ -64,7 +51,7 @@ export class Queue {
         status = ${final ? "failed" : "queued"}, error = ${error.slice(0, 2000)}, locked_by = null,
         run_after = now() + make_interval(secs => ${nextRunDelay(job.attempts)}),
         finished_at = ${final ? sql`now()` : null}
-      where id = ${job.id}`);
+      where id = ${job.id} and status = 'running'`);
     if (final) await this.db.execute(sql`update media_assets set status = case when revision > 0 then 'ready' else 'failed' end, updated_at = now() where title_id = ${job.titleId}`);
     return final ? "failed" : "retry";
   }
@@ -74,6 +61,17 @@ export class Queue {
     await this.db.execute(sql`
       update transcode_jobs set status = 'queued', attempts = greatest(0, attempts - 1), locked_by = null, step = null
       where id = ${job.id} and status = 'running'`);
+  }
+
+  /** Tells the studio this worker is alive, and what it's working on. */
+  async checkIn(encoder: string, jobId: string | null) {
+    await this.db.execute(sql`
+      insert into transcode_workers (id, encoder, job_id) values (${this.workerId}, ${encoder}, ${jobId})
+      on conflict (id) do update set encoder = excluded.encoder, job_id = excluded.job_id, seen_at = now()`);
+  }
+
+  async checkOut() {
+    await this.db.execute(sql`delete from transcode_workers where id = ${this.workerId}`);
   }
 
   /** Requeues jobs whose worker vanished without a word. */

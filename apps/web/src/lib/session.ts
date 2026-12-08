@@ -3,7 +3,7 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { and, eq, gt } from "drizzle-orm";
 import { db } from "@/db";
 import { profiles, sessions, users } from "@reelhouse/db/schema";
@@ -46,7 +46,7 @@ export const getUser = cache(async () => {
   const token = (await cookies()).get(SESSION)?.value;
   if (!token) return null;
   const [row] = await db
-    .select({ id: users.id, email: users.email })
+    .select({ id: users.id, email: users.email, role: users.role })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.id, sha(token)), gt(sessions.expiresAt, new Date())));
@@ -55,6 +55,13 @@ export const getUser = cache(async () => {
 
 export async function requireUser() {
   return (await getUser()) ?? redirect("/login");
+}
+
+/** Studio pages and actions. Anyone else gets a plain 404, so the studio's address isn't confirmed. */
+export async function requireAdmin() {
+  const user = await requireUser();
+  if (user.role !== "admin") notFound();
+  return user;
 }
 
 export async function setProfile(id: string) {
