@@ -1,38 +1,26 @@
 {
   "name": "reelhouse",
-  "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@10.9.3",
   "scripts": {
-    "dev": "next dev --port 5195",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "dev": "turbo run dev --filter=@reelhouse/web",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "turbo run lint typecheck test",
+    "db:generate": "npm run generate -w @reelhouse/db",
+    "db:migrate": "npm run migrate -w @reelhouse/db"
   },
-  "dependencies": {
-    "drizzle-orm": "^0.45.4",
-    "lucide-react": "^1.87.0",
-    "next": "16.5.0",
-    "pg": "^8.23.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "server-only": "^0.0.1",
-    "zod": "^4.6.7"
+  "engines": {
+    "node": ">=20.9"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^22",
-    "@types/pg": "^8.23.1",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "drizzle-kit": "^0.31.11",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "vitest": "^5.1.2"
+    "turbo": "^2.11.14",
+    "typescript": "^5.9.3"
   }
 }

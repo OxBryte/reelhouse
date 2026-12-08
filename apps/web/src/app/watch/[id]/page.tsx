@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Player } from "@/components/player";
+import { filmsFor, getFilm, similarFilms } from "@reelhouse/core/catalog";
+import { requireProfile } from "@/lib/session";
+import { getTitleState } from "@/lib/titles";
+
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ showtime?: string; next?: string | string[] }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: getFilm((await params).id)?.name ?? "Watch" };
+}
+
+export default async function Watch({ params, searchParams }: Props) {
+  const profile = await requireProfile();
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const allowed = filmsFor(profile.kids);
+  const film = allowed.find((f) => f.id === id);
+  if (!film) notFound();
+  const state = await getTitleState(profile.id, id);
+  const inShow = query.showtime === "1";
+  const queue = inShow && typeof query.next === "string"
+    ? query.next.split(",").slice(0, 5).flatMap((q) => allowed.find((f) => f.id === q && f.id !== id) ?? [])
+    : [];
+  const slim = (f: typeof film) => ({ id: f.id, name: f.name, duration: f.duration, backdrop: f.backdrop });
+  return (
+    <Player
+      key={id} film={{ ...slim(film), video: film.video }}
+      // A Showtime promises an end time, so its films always run from the start.
+      resumeAt={inShow ? 0 : state.position}
+      showtime={inShow} queue={(inShow ? queue : similarFilms(film, profile.kids, 1)).map(slim)}
+    />
+  );
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@reelhouse/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Film catalog, shared types and the Showtime planner. No server or browser code.",
+  "exports": {
+    "./catalog": "./src/catalog.ts",
+    "./format": "./src/format.ts",
+    "./lineup": "./src/lineup.ts",
+    "./types": "./src/types.ts",
+    "./films.json": "./src/data/films.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "catalog:probe": "node scripts/build-catalog.mjs",
+    "catalog:publish": "node scripts/publish-catalog.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "typescript": "^5"
+  }
+}

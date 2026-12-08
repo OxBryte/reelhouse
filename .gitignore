@@ -14,7 +14,7 @@
 /coverage
 
 # next.js
-/.next/
+.next/
 /out/
 
 # production
@@ -40,6 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.stills/
+**/.stills/
 .stills.err
 !.env.example
+
+# monorepo
+.turbo
+**/.next/
+**/node_modules
