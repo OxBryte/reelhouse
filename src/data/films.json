@@ -1,0 +1,1071 @@
+[
+ {
+  "id": "big-buck-bunny",
+  "name": "Big Buck Bunny",
+  "kind": "film",
+  "year": 2008,
+  "synopsis": "A gentle giant rabbit plots a very elaborate revenge on three rodents who went one butterfly too far.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Family",
+   "Short"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/big-buck-bunny.jpg",
+  "poster": null,
+  "duration": 596,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Sacha Goedegebure",
+  "cast": [],
+  "video": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
+  "source": "https://archive.org/details/BigBuckBunny_124",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "elephants-dream",
+  "name": "Elephants Dream",
+  "kind": "film",
+  "year": 2006,
+  "synopsis": "Two men wander an endless living machine. One of them insists it is exactly what he says it is.",
+  "genres": [
+   "Animation",
+   "Sci-Fi",
+   "Short"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/elephants-dream.jpg",
+  "poster": null,
+  "duration": 654,
+  "moods": {
+   "tense": 1,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 1,
+   "mindbending": 3
+  },
+  "director": "Bassam Kurdali",
+  "cast": [
+   "Tygo Gernandt",
+   "Cas Jansen"
+  ],
+  "video": "https://archive.org/download/ElephantsDream/ed_1024.mp4",
+  "source": "https://archive.org/details/ElephantsDream",
+  "license": "CC BY 2.5"
+ },
+ {
+  "id": "sintel",
+  "name": "Sintel",
+  "kind": "film",
+  "year": 2010,
+  "synopsis": "A young woman crosses deserts and mountains to find the baby dragon she once nursed back to health.",
+  "genres": [
+   "Animation",
+   "Fantasy",
+   "Adventure",
+   "Short"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/sintel.jpg",
+  "poster": null,
+  "duration": 888,
+  "moods": {
+   "tense": 2,
+   "funny": 0,
+   "heartfelt": 3,
+   "adventurous": 3,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Colin Levy",
+  "cast": [
+   "Halina Reijn",
+   "Thom Hoffman"
+  ],
+  "video": "https://archive.org/download/Sintel/sintel-2048-stereo.mp4",
+  "source": "https://archive.org/details/Sintel",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "tears-of-steel",
+  "name": "Tears of Steel",
+  "kind": "film",
+  "year": 2012,
+  "synopsis": "A crew in Amsterdam restages a bad breakup from forty years ago to stop the robots it created.",
+  "genres": [
+   "Sci-Fi",
+   "Action",
+   "Short"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/tears-of-steel.jpg",
+  "poster": null,
+  "duration": 734,
+  "moods": {
+   "tense": 2,
+   "funny": 1,
+   "heartfelt": 1,
+   "adventurous": 2,
+   "spooky": 0,
+   "mindbending": 2
+  },
+  "director": "Ian Hubert",
+  "cast": [
+   "Derek de Lint",
+   "Sergio Hasselbaink"
+  ],
+  "video": "https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4",
+  "source": "https://archive.org/details/tearsofsteelblendervfxopenmovie800p",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "cosmos-laundromat",
+  "name": "Cosmos Laundromat",
+  "kind": "film",
+  "year": 2015,
+  "synopsis": "A sheep at the end of his rope meets a salesman offering any life he could ever want.",
+  "genres": [
+   "Animation",
+   "Fantasy",
+   "Short"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/cosmos-laundromat.jpg",
+  "poster": null,
+  "duration": 731,
+  "moods": {
+   "tense": 0,
+   "funny": 2,
+   "heartfelt": 2,
+   "adventurous": 2,
+   "spooky": 0,
+   "mindbending": 3
+  },
+  "director": "Mathieu Auvray",
+  "cast": [
+   "Pierre Bokma",
+   "Reinout Scholten van Aschat"
+  ],
+  "video": "https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20(1080p).mp4",
+  "source": "https://archive.org/details/CosmosLaundromatFirstCycle",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "caminandes-llama-drama",
+  "name": "Caminandes: Llama Drama",
+  "kind": "film",
+  "year": 2013,
+  "synopsis": "Koro the llama would like to cross the road. The road has other ideas.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Family",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/caminandes-llama-drama.jpg",
+  "poster": null,
+  "duration": 90,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Pablo Vazquez",
+  "cast": [],
+  "video": "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4",
+  "source": "https://archive.org/details/Caminandes1LlamaDrama",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "caminandes-gran-dillama",
+  "name": "Caminandes: Gran Dillama",
+  "kind": "film",
+  "year": 2013,
+  "synopsis": "Food is on the other side of the fence. The fence is electric. Koro is very hungry.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Family",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/caminandes-gran-dillama.jpg",
+  "poster": null,
+  "duration": 146,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Pablo Vazquez",
+  "cast": [],
+  "video": "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4",
+  "source": "https://archive.org/details/Caminandes2GranDillama",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "caminandes-llamigos",
+  "name": "Caminandes: Llamigos",
+  "kind": "film",
+  "year": 2016,
+  "synopsis": "Koro and Oti the penguin go to war over the last tasty berries of a Patagonian winter.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Family",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/caminandes-llamigos.jpg",
+  "poster": null,
+  "duration": 150,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Pablo Vazquez",
+  "cast": [],
+  "video": "https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4",
+  "source": "https://archive.org/details/CaminandesLlamigos",
+  "license": "CC BY 3.0"
+ },
+ {
+  "id": "spring",
+  "name": "Spring",
+  "kind": "film",
+  "year": 2019,
+  "synopsis": "A shepherd girl and her dog face ancient spirits so that winter can finally end.",
+  "genres": [
+   "Animation",
+   "Fantasy",
+   "Adventure",
+   "Short"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/spring.jpg",
+  "poster": null,
+  "duration": 464,
+  "moods": {
+   "tense": 1,
+   "funny": 0,
+   "heartfelt": 3,
+   "adventurous": 3,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Andreas Goralczyk",
+  "cast": [],
+  "video": "https://archive.org/download/springopenmovie/springopenmovie.mp4",
+  "source": "https://archive.org/details/springopenmovie",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "sprite-fright",
+  "name": "Sprite Fright",
+  "kind": "film",
+  "year": 2021,
+  "synopsis": "Rowdy teenagers litter a quiet forest and meet the adorable mushroom people who live there.",
+  "genres": [
+   "Animation",
+   "Horror",
+   "Comedy",
+   "Short"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/sprite-fright.jpg",
+  "poster": null,
+  "duration": 630,
+  "moods": {
+   "tense": 2,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 2,
+   "mindbending": 0
+  },
+  "director": "Matthew Luhn",
+  "cast": [],
+  "video": "https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4",
+  "source": "https://archive.org/details/sprite-fright",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "coffee-run",
+  "name": "Coffee Run",
+  "kind": "film",
+  "year": 2020,
+  "synopsis": "Fuelled by caffeine, a woman sprints through the bright memories of a past relationship.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Romance",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/coffee-run.jpg",
+  "poster": null,
+  "duration": 185,
+  "moods": {
+   "tense": 0,
+   "funny": 2,
+   "heartfelt": 2,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Hjalti Hjalmarsson",
+  "cast": [],
+  "video": "https://archive.org/download/coffee-run/Coffee%20Run.mp4",
+  "source": "https://archive.org/details/coffee-run",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "charge",
+  "name": "Charge",
+  "kind": "film",
+  "year": 2022,
+  "synopsis": "In a frozen, energy-starved future, an old man breaks into a battery factory and meets its guard.",
+  "genres": [
+   "Animation",
+   "Sci-Fi",
+   "Action",
+   "Short"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/charge.jpg",
+  "poster": null,
+  "duration": 263,
+  "moods": {
+   "tense": 3,
+   "funny": 0,
+   "heartfelt": 1,
+   "adventurous": 2,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Hjalti Hjalmarsson",
+  "cast": [],
+  "video": "https://archive.org/download/charge-blender-open-movie-1608p/Charge%20-%20Blender%20Open%20Movie%201608p.mp4",
+  "source": "https://archive.org/details/charge-blender-open-movie-1608p",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "glass-half",
+  "name": "Glass Half",
+  "kind": "film",
+  "year": 2015,
+  "synopsis": "Two would-be art critics argue their way through a gallery, until something makes them agree.",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/glass-half.jpg",
+  "poster": null,
+  "duration": 193,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Beorn Leonard",
+  "cast": [],
+  "video": "https://archive.org/download/GlassHalf1080p/Glass%20Half-1080p.mp4",
+  "source": "https://archive.org/details/GlassHalf1080p",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "night-of-the-living-dead",
+  "name": "Night of the Living Dead",
+  "kind": "film",
+  "year": 1968,
+  "synopsis": "Strangers barricade a farmhouse as the dead get up and walk. The people inside may be worse.",
+  "genres": [
+   "Horror",
+   "Thriller"
+  ],
+  "rating": "R",
+  "backdrop": "/stills/night-of-the-living-dead.jpg",
+  "poster": null,
+  "duration": 5753,
+  "moods": {
+   "tense": 3,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 3,
+   "mindbending": 0
+  },
+  "director": "George A. Romero",
+  "cast": [
+   "Duane Jones",
+   "Judith O'Dea"
+  ],
+  "video": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+  "source": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+  "license": "Public domain"
+ },
+ {
+  "id": "his-girl-friday",
+  "name": "His Girl Friday",
+  "kind": "film",
+  "year": 1940,
+  "synopsis": "An editor has one day, one murder story and no scruples to stop his ex-wife and best reporter from remarrying.",
+  "genres": [
+   "Comedy",
+   "Romance",
+   "Classic"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/his-girl-friday.jpg",
+  "poster": null,
+  "duration": 5505,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 2,
+   "adventurous": 0,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Howard Hawks",
+  "cast": [
+   "Cary Grant",
+   "Rosalind Russell"
+  ],
+  "video": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+  "source": "https://archive.org/details/his_girl_friday",
+  "license": "Public domain"
+ },
+ {
+  "id": "the-general",
+  "name": "The General",
+  "kind": "film",
+  "year": 1926,
+  "synopsis": "A railway engineer chases the spies who stole his two great loves: his train and his girl.",
+  "genres": [
+   "Comedy",
+   "Adventure",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/the-general.jpg",
+  "poster": null,
+  "duration": 4732,
+  "moods": {
+   "tense": 1,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 3,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Buster Keaton, Clyde Bruckman",
+  "cast": [
+   "Buster Keaton",
+   "Marion Mack"
+  ],
+  "video": "https://archive.org/download/TheGeneral1926/The_General_1926_720p.mp4",
+  "source": "https://archive.org/details/TheGeneral1926",
+  "license": "Public domain"
+ },
+ {
+  "id": "nosferatu",
+  "name": "Nosferatu",
+  "kind": "film",
+  "year": 1922,
+  "synopsis": "A clerk travels to a remote castle to sell a house. The buyer has long fingers and sleeps by day.",
+  "genres": [
+   "Horror",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/nosferatu.jpg",
+  "poster": null,
+  "duration": 5659,
+  "moods": {
+   "tense": 2,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 3,
+   "mindbending": 1
+  },
+  "director": "F. W. Murnau",
+  "cast": [
+   "Max Schreck",
+   "Greta Schröder"
+  ],
+  "video": "https://archive.org/download/Nosferatu1922HD/Nosferatu%20(1922)%20HD.mp4",
+  "source": "https://archive.org/details/Nosferatu1922HD",
+  "license": "Public domain"
+ },
+ {
+  "id": "metropolis",
+  "name": "Metropolis",
+  "kind": "film",
+  "year": 1927,
+  "synopsis": "High above, the rich play in gardens. Deep below, workers feed the machine, until a robot takes a face.",
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/metropolis.jpg",
+  "poster": null,
+  "duration": 7118,
+  "moods": {
+   "tense": 2,
+   "funny": 0,
+   "heartfelt": 1,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 3
+  },
+  "director": "Fritz Lang",
+  "cast": [
+   "Brigitte Helm",
+   "Alfred Abel"
+  ],
+  "video": "https://archive.org/download/Metropolis1927EnglishVersion/Metropolis_1927_English_Version.mp4",
+  "source": "https://archive.org/details/Metropolis1927EnglishVersion",
+  "license": "Public domain"
+ },
+ {
+  "id": "house-on-haunted-hill",
+  "name": "House on Haunted Hill",
+  "kind": "film",
+  "year": 1959,
+  "synopsis": "An eccentric millionaire offers five guests a fortune each. All they have to do is survive the night.",
+  "genres": [
+   "Horror",
+   "Mystery"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/house-on-haunted-hill.jpg",
+  "poster": null,
+  "duration": 4483,
+  "moods": {
+   "tense": 2,
+   "funny": 1,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 3,
+   "mindbending": 0
+  },
+  "director": "William Castle",
+  "cast": [
+   "Vincent Price",
+   "Carol Ohmart"
+  ],
+  "video": "https://archive.org/download/The_House_On_Haunted_Hill/The_House_On_Haunted_Hill.mp4",
+  "source": "https://archive.org/details/The_House_On_Haunted_Hill",
+  "license": "Public domain"
+ },
+ {
+  "id": "carnival-of-souls",
+  "name": "Carnival of Souls",
+  "kind": "film",
+  "year": 1962,
+  "synopsis": "After surviving a crash, an organist is drawn to an abandoned pavilion by a man no one else can see.",
+  "genres": [
+   "Horror",
+   "Mystery"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/carnival-of-souls.jpg",
+  "poster": null,
+  "duration": 4980,
+  "moods": {
+   "tense": 2,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 3,
+   "mindbending": 3
+  },
+  "director": "Herk Harvey",
+  "cast": [
+   "Candace Hilligoss"
+  ],
+  "video": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
+  "source": "https://archive.org/details/CarnivalofSouls",
+  "license": "Public domain"
+ },
+ {
+  "id": "detour",
+  "name": "Detour",
+  "kind": "film",
+  "year": 1945,
+  "synopsis": "A piano player hitches west to his girl. One dead driver and one wrong passenger later, he is trapped.",
+  "genres": [
+   "Noir",
+   "Crime",
+   "Thriller"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/detour.jpg",
+  "poster": null,
+  "duration": 4058,
+  "moods": {
+   "tense": 3,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Edgar G. Ulmer",
+  "cast": [
+   "Tom Neal",
+   "Ann Savage"
+  ],
+  "video": "https://archive.org/download/Detour/Detour.mp4",
+  "source": "https://archive.org/details/Detour",
+  "license": "Public domain"
+ },
+ {
+  "id": "the-hitch-hiker",
+  "name": "The Hitch-Hiker",
+  "kind": "film",
+  "year": 1953,
+  "synopsis": "Two friends on a fishing trip pick up a stranger who sleeps with one eye open and a gun in his hand.",
+  "genres": [
+   "Noir",
+   "Crime",
+   "Thriller"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/the-hitch-hiker.jpg",
+  "poster": null,
+  "duration": 4248,
+  "moods": {
+   "tense": 3,
+   "funny": 0,
+   "heartfelt": 0,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Ida Lupino",
+  "cast": [
+   "Edmond O'Brien",
+   "Frank Lovejoy"
+  ],
+  "video": "https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4",
+  "source": "https://archive.org/details/Hitch_Hiker",
+  "license": "Public domain"
+ },
+ {
+  "id": "a-trip-to-the-moon",
+  "name": "A Trip to the Moon",
+  "kind": "film",
+  "year": 1902,
+  "synopsis": "Astronomers load themselves into a cannon shell and hit the moon squarely in the eye.",
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Silent",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/a-trip-to-the-moon.jpg",
+  "poster": null,
+  "duration": 873,
+  "moods": {
+   "tense": 0,
+   "funny": 2,
+   "heartfelt": 0,
+   "adventurous": 3,
+   "spooky": 0,
+   "mindbending": 2
+  },
+  "director": "Georges Méliès",
+  "cast": [
+   "Georges Méliès"
+  ],
+  "video": "https://archive.org/download/levoyagedanslalune_georgesmelies/1902%20-%20Le%20Voyage%20dans%20la%20Lune%20-%20fic%20cient.ia.mp4",
+  "source": "https://archive.org/details/levoyagedanslalune_georgesmelies",
+  "license": "Public domain"
+ },
+ {
+  "id": "sherlock-jr",
+  "name": "Sherlock Jr.",
+  "kind": "film",
+  "year": 1924,
+  "synopsis": "A daydreaming projectionist walks straight into the movie screen and becomes the world's greatest detective.",
+  "genres": [
+   "Comedy",
+   "Mystery",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/sherlock-jr.jpg",
+  "poster": null,
+  "duration": 2648,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 2
+  },
+  "director": "Buster Keaton",
+  "cast": [
+   "Buster Keaton",
+   "Kathryn McGuire"
+  ],
+  "video": "https://archive.org/download/MyMovie_20190318/My%20Movie.mp4",
+  "source": "https://archive.org/details/MyMovie_20190318",
+  "license": "Public domain"
+ },
+ {
+  "id": "steamboat-bill-jr",
+  "name": "Steamboat Bill, Jr.",
+  "kind": "film",
+  "year": 1928,
+  "synopsis": "A rough river captain's delicate son arrives, shortly before the cyclone does.",
+  "genres": [
+   "Comedy",
+   "Adventure",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/steamboat-bill-jr.jpg",
+  "poster": null,
+  "duration": 4148,
+  "moods": {
+   "tense": 1,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 2,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Charles Reisner",
+  "cast": [
+   "Buster Keaton",
+   "Ernest Torrence"
+  ],
+  "video": "https://archive.org/download/steamboat_bill_ipod/steamboat_bill.mp4",
+  "source": "https://archive.org/details/steamboat_bill_ipod",
+  "license": "Public domain"
+ },
+ {
+  "id": "safety-last",
+  "name": "Safety Last!",
+  "kind": "film",
+  "year": 1923,
+  "synopsis": "To impress his girl, a store clerk climbs a twelve-storey building by hand. There is a clock.",
+  "genres": [
+   "Comedy",
+   "Romance",
+   "Silent",
+   "Classic"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/safety-last.jpg",
+  "poster": null,
+  "duration": 4433,
+  "moods": {
+   "tense": 2,
+   "funny": 3,
+   "heartfelt": 1,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Fred Newmeyer, Sam Taylor",
+  "cast": [
+   "Harold Lloyd",
+   "Mildred Davis"
+  ],
+  "video": "https://archive.org/download/silent-safety-last/Safety%20Last!.mp4",
+  "source": "https://archive.org/details/silent-safety-last",
+  "license": "Public domain"
+ },
+ {
+  "id": "scarlet-street",
+  "name": "Scarlet Street",
+  "kind": "film",
+  "year": 1945,
+  "synopsis": "A lonely cashier who paints on Sundays falls for a woman who thinks he is rich.",
+  "genres": [
+   "Noir",
+   "Crime",
+   "Drama"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/scarlet-street.jpg",
+  "poster": null,
+  "duration": 6086,
+  "moods": {
+   "tense": 3,
+   "funny": 0,
+   "heartfelt": 1,
+   "adventurous": 0,
+   "spooky": 0,
+   "mindbending": 1
+  },
+  "director": "Fritz Lang",
+  "cast": [
+   "Edward G. Robinson",
+   "Joan Bennett"
+  ],
+  "video": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
+  "source": "https://archive.org/details/ScarletStreet",
+  "license": "Public domain"
+ },
+ {
+  "id": "the-last-man-on-earth",
+  "name": "The Last Man on Earth",
+  "kind": "film",
+  "year": 1964,
+  "synopsis": "By day he hunts. By night they come to his door and call his name.",
+  "genres": [
+   "Horror",
+   "Sci-Fi"
+  ],
+  "rating": "PG-13",
+  "backdrop": "/stills/the-last-man-on-earth.jpg",
+  "poster": null,
+  "duration": 5223,
+  "moods": {
+   "tense": 2,
+   "funny": 0,
+   "heartfelt": 1,
+   "adventurous": 0,
+   "spooky": 3,
+   "mindbending": 1
+  },
+  "director": "Ubaldo Ragona, Sidney Salkow",
+  "cast": [
+   "Vincent Price"
+  ],
+  "video": "https://archive.org/download/lastmanonearth-1964/lastmanonearth-1964.mp4",
+  "source": "https://archive.org/details/lastmanonearth-1964",
+  "license": "Public domain"
+ },
+ {
+  "id": "little-shop-of-horrors",
+  "name": "The Little Shop of Horrors",
+  "kind": "film",
+  "year": 1960,
+  "synopsis": "A clumsy florist's assistant raises a talking plant with a growing appetite for customers.",
+  "genres": [
+   "Comedy",
+   "Horror"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/little-shop-of-horrors.jpg",
+  "poster": null,
+  "duration": 4351,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 0,
+   "spooky": 2,
+   "mindbending": 1
+  },
+  "director": "Roger Corman",
+  "cast": [
+   "Jonathan Haze",
+   "Jackie Joseph"
+  ],
+  "video": "https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors.mp4",
+  "source": "https://archive.org/details/The_Little_Shop_of_Horrors.mpeg",
+  "license": "Public domain"
+ },
+ {
+  "id": "one-week",
+  "name": "One Week",
+  "kind": "film",
+  "year": 1920,
+  "synopsis": "Newlyweds build a flat-pack house in a week. A rival has renumbered the boxes.",
+  "genres": [
+   "Comedy",
+   "Silent",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/one-week.jpg",
+  "poster": null,
+  "duration": 1477,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 2,
+   "adventurous": 0,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Buster Keaton, Edward F. Cline",
+  "cast": [
+   "Buster Keaton",
+   "Sybil Seely"
+  ],
+  "video": "https://archive.org/download/OneWeek1920/One-Week-v2.mp4",
+  "source": "https://archive.org/details/OneWeek1920",
+  "license": "Public domain"
+ },
+ {
+  "id": "cops",
+  "name": "Cops",
+  "kind": "film",
+  "year": 1922,
+  "synopsis": "One young man, one stolen horse cart, and eventually the entire police force of Los Angeles.",
+  "genres": [
+   "Comedy",
+   "Silent",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/cops.jpg",
+  "poster": null,
+  "duration": 1092,
+  "moods": {
+   "tense": 1,
+   "funny": 3,
+   "heartfelt": 0,
+   "adventurous": 2,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Buster Keaton, Edward F. Cline",
+  "cast": [
+   "Buster Keaton"
+  ],
+  "video": "https://archive.org/download/Cops1922/Cops-v2.mp4",
+  "source": "https://archive.org/details/Cops1922",
+  "license": "Public domain"
+ },
+ {
+  "id": "the-immigrant",
+  "name": "The Immigrant",
+  "kind": "film",
+  "year": 1917,
+  "synopsis": "A penniless newcomer, a stormy crossing, and one restaurant bill he cannot pay.",
+  "genres": [
+   "Comedy",
+   "Romance",
+   "Silent",
+   "Short"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/the-immigrant.jpg",
+  "poster": null,
+  "duration": 1441,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 3,
+   "adventurous": 1,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Charles Chaplin",
+  "cast": [
+   "Charles Chaplin",
+   "Edna Purviance"
+  ],
+  "video": "https://archive.org/download/TheImmigrant/The-Immigrant-v2.mp4",
+  "source": "https://archive.org/details/TheImmigrant",
+  "license": "Public domain"
+ },
+ {
+  "id": "gullivers-travels",
+  "name": "Gulliver's Travels",
+  "kind": "film",
+  "year": 1939,
+  "synopsis": "A shipwrecked sailor wakes up tied down by thousands of tiny people in the middle of a tiny war.",
+  "genres": [
+   "Animation",
+   "Family",
+   "Adventure",
+   "Classic"
+  ],
+  "rating": "G",
+  "backdrop": "/stills/gullivers-travels.jpg",
+  "poster": null,
+  "duration": 4586,
+  "moods": {
+   "tense": 0,
+   "funny": 2,
+   "heartfelt": 2,
+   "adventurous": 3,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Dave Fleischer",
+  "cast": [
+   "Sam Parker",
+   "Pinto Colvig"
+  ],
+  "video": "https://archive.org/download/Gullivers_Travels-1939/GulliversTravels-1939.mp4",
+  "source": "https://archive.org/details/Gullivers_Travels-1939",
+  "license": "Public domain"
+ },
+ {
+  "id": "my-man-godfrey",
+  "name": "My Man Godfrey",
+  "kind": "film",
+  "year": 1936,
+  "synopsis": "A scatterbrained heiress hires a homeless man as the family butler. He is the sanest one in the house.",
+  "genres": [
+   "Comedy",
+   "Romance",
+   "Classic"
+  ],
+  "rating": "PG",
+  "backdrop": "/stills/my-man-godfrey.jpg",
+  "poster": null,
+  "duration": 5687,
+  "moods": {
+   "tense": 0,
+   "funny": 3,
+   "heartfelt": 2,
+   "adventurous": 0,
+   "spooky": 0,
+   "mindbending": 0
+  },
+  "director": "Gregory La Cava",
+  "cast": [
+   "William Powell",
+   "Carole Lombard"
+  ],
+  "video": "https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936.mp4",
+  "source": "https://archive.org/details/MyManGodfrey1936",
+  "license": "Public domain"
+ }
+]
