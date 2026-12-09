@@ -4,6 +4,7 @@ import { accessFor, getPlan, money } from "@reelhouse/core/plans";
 import { BillingControls } from "@/components/billing-controls";
 import { PlainShell } from "@/components/plain-shell";
 import { activeProvider, getInvoices, getSubscription, providerOf } from "@/lib/billing";
+import { demoTools } from "@/lib/demo-tools";
 import { requireUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Billing" };
@@ -42,7 +43,7 @@ export default async function Billing() {
             </dl>
             {sub.status === "past_due" && <p className="rounded bg-bulb/15 px-4 py-3 text-alarm">Your last payment didn’t go through. You can keep watching for a few days while it’s retried.</p>}
             <BillingControls canCancel={running && !sub.cancelAtPeriodEnd} canResume={running && sub.cancelAtPeriodEnd}
-              portal={sub.provider === "stripe"} demo={running && sub.provider === "demo" && process.env.NODE_ENV !== "production"} pastDue={sub.status === "past_due"} />
+              portal={sub.provider === "stripe"} demo={running && sub.provider === "demo" && demoTools()} pastDue={sub.status === "past_due"} />
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-4"><p className="text-dim">You don’t have a plan yet.</p><Link href="/plans" className="btn btn-main">Choose a plan</Link></div>

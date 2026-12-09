@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start --port 5195",
     "lint": "eslint src",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p e2e",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@reelhouse/core": "*",
@@ -23,6 +24,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22",
     "@types/react": "^19",

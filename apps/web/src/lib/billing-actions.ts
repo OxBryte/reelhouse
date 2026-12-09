@@ -6,6 +6,7 @@ import { activeProvider, getAccess, getSubscription, providerOf, trialEligible }
 import { payDemoCheckout, simulate } from "./billing/demo";
 import { sendNotice } from "./account-mail";
 import { requireUser } from "./session";
+import { demoTools } from "./demo-tools";
 import { siteUrl } from "./site";
 
 export type BillingResult = { ok?: string; error?: string };
@@ -81,7 +82,7 @@ export async function payDemo(checkoutId: string): Promise<BillingResult> {
 /** Test buttons for the demo provider. Hidden and refused in production. */
 export async function simulateBilling(what: "renew" | "fail" | "recover"): Promise<BillingResult> {
   const user = await requireUser();
-  if (process.env.NODE_ENV === "production" && user.role !== "admin") return { error: "Not available." };
+  if (!demoTools() && user.role !== "admin") return { error: "Not available." };
   const message = await simulate(user.id, what);
   revalidatePath("/", "layout");
   return { ok: message };

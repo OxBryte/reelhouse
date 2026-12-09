@@ -161,6 +161,25 @@ devices, and account deletion (which cancels the plan). Sign-in allows 5 wrong p
 address in 15 minutes. Emails go to an `outbox` table rather than out to the world: read them at
 `/dev/mail` (anyone in development, admins only in production).
 
+## Tests
+
+```bash
+npm run check                          # lint, types and unit tests
+npm run test:e2e -w @reelhouse/web     # browser tests
+```
+
+The browser tests (Playwright, `apps/web/e2e`) sign up, pay with demo payments, watch, reset passwords,
+run a two-person watch party, and check that plan limits hold even when the page is bypassed. Every run
+wipes and rebuilds its own database, `reelhouse_e2e` (it refuses to touch one whose name doesn't end in
+`_e2e`), and serves a production build on port 5296 from `.next-e2e`, so it can run beside `npm run dev`.
+TMDB and Stripe are switched off for tests. Locally they use the installed Chrome. Set `E2E_FRESH=1` to
+rebuild the test server after changing app code; otherwise a running one is reused.
+
+`DEMO_TOOLS=1` turns on the demo billing buttons in a production build, as the tests and a portfolio demo need.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs both on every pull request, with Postgres as a service,
+and keeps the Playwright report when something fails.
+
 ## Before a public launch
 
 - Send the `outbox` through a real mail service (Postmark, Resend or SES) from a small worker.
