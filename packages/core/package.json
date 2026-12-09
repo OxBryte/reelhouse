@@ -11,7 +11,9 @@
     "./types": "./src/types.ts",
     "./films.json": "./src/data/films.json",
     "./media": "./src/media.ts",
-    "./plans": "./src/plans.ts"
+    "./plans": "./src/plans.ts",
+    "./recommend": "./src/recommend.ts",
+    "./party": "./src/party.ts"
   },
   "scripts": {
     "test": "vitest run",

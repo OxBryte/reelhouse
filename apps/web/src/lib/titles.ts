@@ -60,20 +60,3 @@ export async function getTitleState(profileId: string, titleId: string) {
   const unfinished = prog && prog.position >= 5 && prog.position < prog.duration * 0.95;
   return { inList: Boolean(saved), rating: rate?.value ?? 0, position: unfinished ? prog.position : 0 };
 }
-
-/** Ranks films by what this profile liked, for the "Picked for you" row. */
-export async function getPicks(profileId: string, kids: boolean): Promise<Title[]> {
-  const liked = await db.select().from(ratings).where(eq(ratings.profileId, profileId));
-  if (!liked.some((r) => r.value > 0)) return [];
-  const seen = new Set(liked.map((r) => r.titleId));
-  const score = (f: ReturnType<typeof filmsFor>[number]) =>
-    liked.reduce((sum, r) => {
-      const other = getFilm(r.titleId);
-      if (!other) return sum;
-      const shared = f.genres.filter((g) => other.genres.includes(g)).length +
-        Object.entries(f.moods).reduce((s, [m, v]) => s + Math.min(v, other.moods[m as keyof typeof other.moods]), 0) / 2;
-      return sum + shared * r.value;
-    }, 0);
-  return filmsFor(kids).filter((f) => !seen.has(f.id)).map((f) => ({ f, s: score(f) })).filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s).slice(0, 12).map((x) => toTitle(x.f));
-}

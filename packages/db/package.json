@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./schema": "./src/schema.ts",
-    "./jobs": "./src/jobs.ts"
+    "./jobs": "./src/jobs.ts",
+    "./listen": "./src/listen.ts"
   },
   "scripts": {
     "make-admin": "tsx scripts/make-admin.ts",

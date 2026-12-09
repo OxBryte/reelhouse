@@ -3,15 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { runtime } from "@reelhouse/core/format";
 import { requireProfile } from "@/lib/session";
+import { getTitleRecs } from "@/lib/recommend";
 import { getDetail, getTitleState } from "@/lib/titles";
 import { Card } from "./card";
 import { Still } from "./still";
+import { WatchTogether } from "./party/watch-together";
 import { ListButton, RateButtons } from "./title-buttons";
 
 export async function TitleView({ id, modal = false }: { id: string; modal?: boolean }) {
   const profile = await requireProfile();
-  const [title, state] = await Promise.all([getDetail(id, profile.kids), getTitleState(profile.id, id)]);
-  if (!title) notFound();
+  const [found, state, recs] = await Promise.all([getDetail(id, profile.kids), getTitleState(profile.id, id), getTitleRecs(profile.id, id, profile.kids)]);
+  if (!found) notFound();
+  const title = recs ? { ...found, similar: recs.similar } : found;
   const left = title.duration ? title.duration - state.position : 0;
   const Heading = modal ? "h2" : "h1";
   const heading = <Heading id="title-name" className="max-w-[14ch] text-4xl font-black drop-shadow-lg sm:text-6xl">{title.name}</Heading>;
@@ -22,6 +25,7 @@ export async function TitleView({ id, modal = false }: { id: string; modal?: boo
           <Play size={22} fill="currentColor" /> {state.position ? `Resume, ${runtime(left)} left` : "Play"}
         </Link>
       )}
+      {title.kind === "film" && !profile.kids && <WatchTogether id={title.id} />}
       <ListButton id={title.id} />
       <RateButtons id={title.id} initial={state.rating} />
     </div>
@@ -46,12 +50,14 @@ export async function TitleView({ id, modal = false }: { id: string; modal?: boo
         <div className="space-y-3">
           {title.trailerKey && <>{heading}{buttons}</>}
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-dim">
+            {recs?.match != null && <span className="font-bold text-emerald-400">{recs.match}% match</span>}
             {title.year > 0 && <span>{title.year}</span>}
             {title.duration && <span>{runtime(title.duration)}</span>}
             {title.rating && <span className="rounded border border-dim/60 px-1.5 text-sm">{title.rating}</span>}
             <span>{title.genres.join(", ")}</span>
           </p>
         </div>
+        {recs?.why && <p className="text-sm text-dim">{recs.why}</p>}
         {title.kind !== "film" && (
           <p className="text-sm text-dim">{title.trailerKey ? "Only the trailer is available on Reelhouse." : "Reelhouse has no trailer for this one yet."}</p>
         )}

@@ -7,7 +7,8 @@ import { RemoveProgress } from "@/components/remove-progress";
 import { Row } from "@/components/row";
 import { filmsFor, toTitle } from "@reelhouse/core/catalog";
 import { requireProfile } from "@/lib/session";
-import { getContinueWatching, getListTitles, getPicks } from "@/lib/titles";
+import { getHomeRecs } from "@/lib/recommend";
+import { getContinueWatching, getListTitles } from "@/lib/titles";
 import { tmdbRows } from "@/lib/tmdb";
 import type { Film } from "@reelhouse/core/types";
 
@@ -27,9 +28,9 @@ const SHELVES: [string, (f: Film) => boolean][] = [
 export default async function Browse() {
   const profile = await requireProfile();
   const films = filmsFor(profile.kids);
-  const [resume, saved, picks, tmdb] = await Promise.all([
+  const [resume, saved, recs, tmdb] = await Promise.all([
     getContinueWatching(profile.id, profile.kids), getListTitles(profile.id, profile.kids),
-    getPicks(profile.id, profile.kids), tmdbRows(profile.kids),
+    getHomeRecs(profile.id, profile.kids), tmdbRows(profile.kids),
   ]);
   const options = films.filter((f) => FEATURED.includes(f.id));
   const hero = options[new Date().getDate() % options.length];
@@ -48,7 +49,11 @@ export default async function Browse() {
           </Row>
         )}
         {saved.length > 0 && <Row name="My List">{saved.map((t) => <Card key={t.id} title={t} />)}</Row>}
-        {picks.length > 0 && <Row name={`Picked for ${profile.name}`}>{picks.map((t) => <Card key={t.id} title={t} />)}</Row>}
+        {recs.picks.length > 0 && (
+          <Row name={recs.warm ? `Top picks for ${profile.name}` : "Popular on Reelhouse"}>
+            {recs.picks.map((p) => <Card key={p.title.id} title={p.title} match={p.match} why={p.why} />)}
+          </Row>
+        )}
         {tmdb[0] && <Row name={profile.kids ? tmdb[0].name : "Top 10 trailers this week"} ranked={!profile.kids}>{tmdb[0].titles.slice(0, profile.kids ? 20 : 10).map((t, i) => <Card key={t.id} title={t} rank={profile.kids ? undefined : i + 1} />)}</Row>}
         <div className="gutter">
           <Link href="/showtime" className="flex flex-col gap-4 rounded bg-gradient-to-r from-bulb to-[#7a0008] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -59,6 +64,9 @@ export default async function Browse() {
             <span className="btn btn-play shrink-0"><Clock size={19} /> Plan a Showtime</span>
           </Link>
         </div>
+        {recs.because.map((b) => (
+          <Row key={b.seed} name={b.label}>{b.titles.map((t) => <Card key={t.id} title={t} />)}</Row>
+        ))}
         {SHELVES.map(([name, test]) => {
           const titles = films.filter(test);
           return titles.length >= 2 && <Row key={name} name={name}>{titles.map((f) => <Card key={f.id} title={toTitle(f)} />)}</Row>;

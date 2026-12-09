@@ -11,3 +11,6 @@ export function createDb(url = process.env.DATABASE_URL, max = 5) {
   if (!url) throw new Error("DATABASE_URL is not set");
   return drizzle(new Pool({ connectionString: url, max }), { schema });
 }
+
+/** NOTIFY channel for watch party events. Payload: JSON `{ partyId, ... }`. */
+export const PARTY_CHANNEL = "party_events";

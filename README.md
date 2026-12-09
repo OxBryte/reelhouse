@@ -94,6 +94,35 @@ Admins get a **Studio** link in the account menu (`/studio`). Everyone else gets
 - **Members**: every account, its plan and status, and monthly revenue.
 - **Activity**: every change, who made it, and when.
 
+## Recommendations
+
+The home page's **Top picks** and **Because you…** rows, and the match score on each film, come from
+`packages/core/src/recommend.ts`. It blends three things:
+
+- **What the film is like.** Genres, moods, director, cast, decade and length, with rare traits counting for
+  more than common ones. Films you loved pull picks towards them; films you marked "Not for me", or gave up on
+  early, push picks away. Older signals count for less (half after 45 days).
+- **What other people watched together.** Films that profiles who liked yours also liked. One coincidence
+  isn't enough: a pair needs at least two profiles behind it.
+- **What's popular**, which carries brand-new profiles until they have history.
+
+Picks are spread out so a row isn't five versions of the same film, and each says why it's there.
+The shared part of the model is rebuilt every 10 minutes.
+
+## Watch parties
+
+**Watch together** on any film opens a party with an 8-letter invite code. Up to 8 people on any account can
+join with the link. Everyone stays on the same second of the film; there's chat, and reactions float over the picture.
+
+- The host has the remote, and can hand it to everyone. If the host leaves, it passes to whoever has been there
+  longest, so the film never gets stuck.
+- The server keeps one record per party: "at this moment the film was at this point, playing or paused".
+  Each viewer measures the gap between their clock and the server's, works out where the film should be, and
+  plays a little faster or slower to catch up, or jumps if they're more than 2 seconds out.
+- Updates go out through Postgres `LISTEN/NOTIFY` and a live event stream to each viewer, so it works with
+  more than one server and needs nothing else running.
+- Parties count towards each viewer's own screen limit and picture quality. Kids profiles can't join, since parties have open chat.
+
 ## Plans and accounts
 
 New accounts pick a plan before they can watch. Everyone gets one 7-day free trial.

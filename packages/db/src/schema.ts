@@ -307,3 +307,58 @@ export const playbackSessions = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.deviceId] })],
 );
+
+// ---------------------------------------------------------------- watch parties
+
+/**
+ * A group watching one film in sync. Playback is stored as an anchor: at `stateAt` the film
+ * was at `position` and either playing or paused, so anyone can work out where it is now.
+ */
+export const parties = pgTable(
+  "parties",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    code: text("code").notNull(),
+    titleId: text("title_id").notNull(),
+    hostProfileId: uuid("host_profile_id").references(() => profiles.id, { onDelete: "set null" }),
+    playing: boolean("playing").notNull().default(false),
+    position: real("position").notNull().default(0),
+    stateAt: timestamp("state_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Goes up with every playback change, so clients can ignore stale ones. */
+    rev: integer("rev").notNull().default(0),
+    anyoneControls: boolean("anyone_controls").notNull().default(false),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("parties_code_idx").on(t.code)],
+);
+
+export const partyMembers = pgTable(
+  "party_members",
+  {
+    partyId: uuid("party_id").notNull().references(() => parties.id, { onDelete: "cascade" }),
+    profileId: profileId(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    leftAt: timestamp("left_at", { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.partyId, t.profileId] })],
+);
+
+export type PartyMessageKind = "chat" | "reaction" | "system";
+
+export const partyMessages = pgTable(
+  "party_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    partyId: uuid("party_id").notNull().references(() => parties.id, { onDelete: "cascade" }),
+    profileId: uuid("profile_id").references(() => profiles.id, { onDelete: "set null" }),
+    kind: text("kind").$type<PartyMessageKind>().notNull(),
+    body: text("body").notNull(),
+    /** Where in the film it was said, for replaying reactions later. */
+    at: real("at"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("party_messages_party_idx").on(t.partyId, t.createdAt)],
+);

@@ -14,7 +14,7 @@ import { ListButton } from "./title-buttons";
 type Box = { left: number; top: number; width: number };
 
 /** `plain` turns off the hover preview, for cards inside the pop-up. */
-export function Card({ title, progress, plain = false, rank }: { title: Title; progress?: number; plain?: boolean; rank?: number }) {
+export function Card({ title, progress, plain = false, rank, match, why }: { title: Title; progress?: number; plain?: boolean; rank?: number; match?: number | null; why?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [box, setBox] = useState<Box | null>(null);
@@ -56,12 +56,12 @@ export function Card({ title, progress, plain = false, rank }: { title: Title; p
       {progress !== undefined && (
         <div className="mx-auto mt-2 h-[3px] w-4/5 bg-[#4d4d4d]"><div className="h-full bg-bulb" style={{ width: `${Math.round(progress * 100)}%` }} /></div>
       )}
-      {box && <Preview title={title} box={box} onLeave={leave} />}
+      {box && <Preview title={title} box={box} onLeave={leave} match={match} why={why} />}
     </div>
   );
 }
 
-function Preview({ title, box, onLeave }: { title: Title; box: Box; onLeave: () => void }) {
+function Preview({ title, box, onLeave, match, why }: { title: Title; box: Box; onLeave: () => void; match?: number | null; why?: string }) {
   const path = usePathname();
   const start = useRef(path);
   const [rolling, setRolling] = useState(false);
@@ -90,12 +90,14 @@ function Preview({ title, box, onLeave }: { title: Title; box: Box; onLeave: () 
         </div>
         <p className="font-bold">{title.name}</p>
         <p className="flex flex-wrap items-center gap-2 text-sm text-dim">
+          {match != null && <span className="font-bold text-emerald-400">{match}% match</span>}
           {title.rating && <span className="border border-white/40 px-1.5 leading-5">{title.rating}</span>}
           {title.year > 0 && <span>{title.year}</span>}
           {title.duration ? <span>{runtime(title.duration)}</span> : null}
           {title.kind !== "film" && <span>Trailer</span>}
         </p>
         <p className="text-sm">{title.genres.slice(0, 3).join(" • ")}</p>
+        {why && <p className="text-xs text-dim">{why}</p>}
       </div>
     </div>,
     document.body,
