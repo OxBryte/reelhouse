@@ -2,9 +2,9 @@ import "server-only";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, lt, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { profiles, sessions, users } from "@reelhouse/db/schema";
 
@@ -28,7 +28,8 @@ export async function verifyPassword(password: string, stored: string) {
 
 export async function startSession(userId: string) {
   const token = randomBytes(32).toString("base64url");
-  await db.insert(sessions).values({ id: sha(token), userId, expiresAt: new Date(Date.now() + DAYS_30 * 1000) });
+  const userAgent = (await headers()).get("user-agent")?.slice(0, 300) ?? null;
+  await db.insert(sessions).values({ id: sha(token), userId, userAgent, expiresAt: new Date(Date.now() + DAYS_30 * 1000) });
   const jar = await cookies();
   jar.set(SESSION, token, cookieOptions);
   jar.delete(PROFILE);
@@ -46,11 +47,16 @@ export const getUser = cache(async () => {
   const token = (await cookies()).get(SESSION)?.value;
   if (!token) return null;
   const [row] = await db
-    .select({ id: users.id, email: users.email, role: users.role })
+    .select({ id: users.id, email: users.email, role: users.role, emailVerifiedAt: users.emailVerifiedAt, sessionId: sessions.id, lastSeenAt: sessions.lastSeenAt })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.id, sha(token)), gt(sessions.expiresAt, new Date())));
-  return row ?? null;
+  if (!row) return null;
+  // Refresh "last active" on the account page, at most every ten minutes.
+  if (Date.now() - row.lastSeenAt.getTime() > 600_000) {
+    void db.update(sessions).set({ lastSeenAt: new Date() }).where(eq(sessions.id, row.sessionId)).catch(() => {});
+  }
+  return row;
 });
 
 export async function requireUser() {
@@ -62,6 +68,12 @@ export async function requireAdmin() {
   const user = await requireUser();
   if (user.role !== "admin") notFound();
   return user;
+}
+
+/** Signs out every other device, as after a password change. */
+export async function endOtherSessions(userId: string, keepSessionId: string | null) {
+  await db.delete(sessions).where(keepSessionId ? and(eq(sessions.userId, userId), ne(sessions.id, keepSessionId)) : eq(sessions.userId, userId));
+  await db.delete(sessions).where(lt(sessions.expiresAt, new Date()));
 }
 
 export async function setProfile(id: string) {

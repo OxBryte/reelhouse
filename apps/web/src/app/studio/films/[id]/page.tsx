@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StudioFilm({ params }: Props) {
   const { id } = await params;
-  const [data, stream] = await Promise.all([getFilmStudio(id), getStream(id)]);
+  const [data, stream] = await Promise.all([getFilmStudio(id), getStream(id, 720)]);
   if (!data) notFound();
   const { film, asset, tracks, markers, jobs, activity } = data;
   const live = jobs.find((j) => j.status === "queued" || j.status === "running");

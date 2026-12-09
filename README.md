@@ -91,11 +91,51 @@ Admins get a **Studio** link in the account menu (`/studio`). Everyone else gets
 - **Film editor**: set Skip Intro and credits times from a preview player, or go back to what the worker
   detected. Upload `.srt` or `.vtt` subtitles, which survive later conversions.
 - **Conversions**: live progress, cancel and retry. Workers check in every few seconds, so you can see who's online.
+- **Members**: every account, its plan and status, and monthly revenue.
 - **Activity**: every change, who made it, and when.
+
+## Plans and accounts
+
+New accounts pick a plan before they can watch. Everyone gets one 7-day free trial.
+
+| Plan | Price | Picture | Screens at once | Profiles |
+| --- | --- | --- | --- | --- |
+| Basic | $6.99 | 540p | 1 | 2 |
+| Standard | $11.99 | 720p | 2 | 5 |
+| Premium | $16.99 | 720p | 4 | 5 |
+
+The server enforces each limit, so changing the page or the player doesn't get around them:
+
+- **Picture**: the signed media link carries the plan's top quality. Higher qualities are removed
+  from the playlist and refused if asked for directly.
+- **Screens**: the player checks in every 30 seconds while it plays. When every screen is busy,
+  the next one is told who's watching and asked to wait.
+- **Profiles**: after a downgrade, the newest profiles over the limit are kept but can't be opened.
+
+Upgrades start straight away and charge the difference for the rest of the month. Downgrades also start
+straight away, with no refund; the next bill is the lower price. A failed payment leaves 3 days to fix it.
+Admins can watch without a plan.
+
+**Payments.** With no Stripe key set, a built-in demo checkout runs the same flow without asking for a
+card, and the billing page has buttons to fake a renewal or a declined card. To use real Stripe
+test mode, put a test key (`sk_test_...`) in `apps/web/.env.local` as `STRIPE_SECRET_KEY`. Products and
+prices are created on first use. Then forward webhooks:
+
+```bash
+stripe listen --forward-to localhost:5195/api/billing/stripe
+```
+
+and set `STRIPE_WEBHOOK_SECRET` to the secret it prints. Pay with Stripe's test card `4242 4242 4242 4242`.
+
+**Accounts.** Sign-ups get a confirmation email; there's also password reset, email change, a list of signed-in
+devices, and account deletion (which cancels the plan). Sign-in allows 5 wrong passwords per email and 30 per
+address in 15 minutes. Emails go to an `outbox` table rather than out to the world: read them at
+`/dev/mail` (anyone in development, admins only in production).
 
 ## Before a public launch
 
-- Add a limit on sign-in attempts, email confirmation and password reset.
+- Send the `outbox` through a real mail service (Postmark, Resend or SES) from a small worker.
+- Swap Stripe test keys for live ones and turn on Stripe Tax if you charge outside the US.
 - Convert every film (`npm run jobs -- add all`, about 25 GB) and move `.media` to object storage
   behind a CDN. `services/transcoder/src/storage.ts` is the one place to change.
 - Check each film's rights for your country. Old films can be free in the US but not elsewhere,

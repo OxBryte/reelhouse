@@ -9,6 +9,7 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   /** "admin" can open the studio. Grant it with `npm run make-admin -- <email>`. */
   role: text("role").$type<Role>().notNull().default("viewer"),
+  emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
   createdAt: createdAt(),
 });
 
@@ -21,6 +22,10 @@ export const sessions = pgTable(
     id: text("id").primaryKey(),
     userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    /** Shown on the account page so people can spot devices they don't recognise. */
+    userAgent: text("user_agent"),
+    createdAt: createdAt(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("sessions_user_idx").on(t.userId)],
 );
@@ -169,4 +174,136 @@ export const studioAudit = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("studio_audit_created_idx").on(t.createdAt), index("studio_audit_title_idx").on(t.titleId)],
+);
+
+// ---------------------------------------------------------------- accounts
+
+export type TokenKind = "verify" | "reset" | "email";
+
+/** One-time links sent by email. Only a hash is stored, like session tokens. */
+export const authTokens = pgTable(
+  "auth_tokens",
+  {
+    id: text("id").primaryKey(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<TokenKind>().notNull(),
+    /** For an email change, the new address. */
+    data: jsonb("data").$type<{ email?: string }>(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("auth_tokens_user_idx").on(t.userId, t.kind)],
+);
+
+/** Sign-in and reset attempts, for slowing down password guessing. */
+export const authAttempts = pgTable(
+  "auth_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** "email:someone@x.com" or "ip:1.2.3.4" */
+    key: text("key").notNull(),
+    ok: boolean("ok").notNull(),
+    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("auth_attempts_key_idx").on(t.key, t.at)],
+);
+
+/** Every email the site sends. With no mail service set up, this is the inbox you read in development. */
+export const outbox = pgTable(
+  "outbox",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    to: text("to").notNull(),
+    subject: text("subject").notNull(),
+    text: text("text").notNull(),
+    html: text("html").notNull(),
+    kind: text("kind").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("outbox_created_idx").on(t.createdAt)],
+);
+
+// ---------------------------------------------------------------- billing
+
+export type BillingProvider = "demo" | "stripe";
+export type SubStatus = "trialing" | "active" | "past_due" | "canceled" | "incomplete" | "unpaid";
+
+/** The payment provider's customer record for each account. */
+export const billingCustomers = pgTable("billing_customers", {
+  userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  provider: text("provider").$type<BillingProvider>().notNull(),
+  customerId: text("customer_id").notNull().unique(),
+  createdAt: createdAt(),
+});
+
+/** One subscription per account, kept in step with the provider through its events. */
+export const subscriptions = pgTable("subscriptions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  provider: text("provider").$type<BillingProvider>().notNull(),
+  providerId: text("provider_id").notNull().unique(),
+  plan: text("plan").notNull(),
+  status: text("status").$type<SubStatus>().notNull(),
+  currentPeriodStart: timestamp("current_period_start", { withTimezone: true }).notNull(),
+  currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }).notNull(),
+  cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+  trialEnd: timestamp("trial_end", { withTimezone: true }),
+  canceledAt: timestamp("canceled_at", { withTimezone: true }),
+  createdAt: createdAt(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const invoices = pgTable(
+  "invoices",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    provider: text("provider").$type<BillingProvider>().notNull(),
+    providerId: text("provider_id").notNull().unique(),
+    amount: integer("amount").notNull(),
+    currency: text("currency").notNull().default("usd"),
+    status: text("status").$type<"paid" | "open" | "failed" | "void">().notNull(),
+    description: text("description").notNull(),
+    url: text("url"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("invoices_user_idx").on(t.userId, t.createdAt)],
+);
+
+/** Provider events already handled, so a resent webhook is never applied twice. */
+export const billingEvents = pgTable("billing_events", {
+  id: text("id").primaryKey(),
+  provider: text("provider").$type<BillingProvider>().notNull(),
+  type: text("type").notNull(),
+  receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
+  error: text("error"),
+});
+
+/** The demo provider's stand-in for a hosted checkout page. */
+export const demoCheckouts = pgTable("demo_checkouts", {
+  id: text("id").primaryKey(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  plan: text("plan").notNull(),
+  trial: boolean("trial").notNull(),
+  amount: integer("amount").notNull(),
+  status: text("status").$type<"open" | "paid" | "expired">().notNull().default("open"),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: createdAt(),
+});
+
+// ---------------------------------------------------------------- playback
+
+/** Who is watching right now, for the plan's screen limit. A row goes stale when its device stops checking in. */
+export const playbackSessions = pgTable(
+  "playback_sessions",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    deviceId: text("device_id").notNull(),
+    profileId: uuid("profile_id").references(() => profiles.id, { onDelete: "set null" }),
+    titleId: text("title_id").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    seenAt: timestamp("seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.deviceId] })],
 );

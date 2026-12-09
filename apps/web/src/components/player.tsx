@@ -7,6 +7,7 @@ import { clock, runtime, timecode } from "@reelhouse/core/format";
 import { BREAK_SECONDS } from "@reelhouse/core/lineup";
 import type { Stream } from "@/lib/media";
 import { useStream, type StreamStats } from "./use-stream";
+import { useScreenSlot } from "./use-screen-slot";
 import { useThumbnails } from "./use-thumbnails";
 
 type Item = { id: string; name: string; duration: number; backdrop: string | null };
@@ -53,6 +54,9 @@ export function Player({ film, stream, resumeAt, showtime, queue }: Props) {
 
   const media = useStream(video, stream?.hls ?? null, film.video, () => setFailed(true));
   const thumbAt = useThumbnails(stream?.thumbnails ?? null);
+  const slot = useScreenSlot(film.id, playing);
+  // Every screen on the plan is busy: stop here until one frees up.
+  useEffect(() => { if (slot.blocked) video.current?.pause(); }, [slot.blocked]);
   const readStats = useRef(media.stats);
   useEffect(() => { readStats.current = media.stats; });
 
@@ -314,6 +318,21 @@ export function Player({ film, stream, resumeAt, showtime, queue }: Props) {
           {stats.bandwidthKbps != null && <p>Connection: ~{(stats.bandwidthKbps / 1000).toFixed(1)} Mbps</p>}
           <p>Buffered ahead: {stats.bufferAhead.toFixed(1)} s</p>
           <p>Dropped frames: {stats.dropped} of {stats.frames}</p>
+        </div>
+      )}
+
+      {slot.blocked && (
+        <div role="alertdialog" aria-labelledby="screens-title" className="absolute inset-0 z-40 grid place-content-center gap-5 bg-house/95 p-6 text-center">
+          <h2 id="screens-title" className="text-3xl font-bold">Too many people are watching</h2>
+          <p className="mx-auto max-w-md text-dim">
+            {slot.blocked.plan} lets {slot.blocked.screens === 1 ? "one screen" : `${slot.blocked.screens} screens`} watch at once. Right now:
+          </p>
+          <ul className="mx-auto space-y-1">{slot.blocked.watching.map((w, i) => <li key={i}><span className="font-semibold">{w.profile}</span> <span className="text-dim">is watching</span> {w.title}</li>)}</ul>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button className="btn btn-play" onClick={() => { slot.retry(); void video.current?.play().catch(() => {}); }}>Try again</button>
+            <a className="btn btn-soft" href="/plans">Get more screens</a>
+            <button className="btn btn-soft" onClick={leave}>Go back</button>
+          </div>
         </div>
       )}
 

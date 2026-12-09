@@ -29,6 +29,20 @@
       "when": 1796709074815,
       "tag": "0003_sticky_omega_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796813098547,
+      "tag": "0004_glamorous_warbound",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796813248319,
+      "tag": "0005_tense_blackheart",
+      "breakpoints": true
     }
   ]
 }

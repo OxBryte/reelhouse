@@ -1,5 +1,5 @@
 "use client";
-import { Pencil, Plus } from "lucide-react";
+import { Lock, Pencil, Plus } from "lucide-react";
 import { useState, useTransition } from "react";
 import { chooseProfile, deleteProfile, saveProfile, signOut } from "@/lib/actions";
 import { Avatar, AVATARS } from "./avatar";
@@ -7,7 +7,8 @@ import { Logo } from "./logo";
 
 type P = { id: string; name: string; avatar: number; kids: boolean };
 
-export function ProfilePicker({ profiles }: { profiles: P[] }) {
+/** `limit` is the plan's profile count; profiles past it (oldest first) are paused. */
+export function ProfilePicker({ profiles, limit }: { profiles: P[]; limit: number }) {
   const [editing, setEditing] = useState<P | "new" | null>(null);
   const [managing, setManaging] = useState(false);
   const [pending, start] = useTransition();
@@ -22,19 +23,20 @@ export function ProfilePicker({ profiles }: { profiles: P[] }) {
           <>
             <h1 className="mb-12 text-center text-4xl font-medium sm:text-6xl">{managing ? "Manage profiles" : "Who’s watching?"}</h1>
             <ul className="flex flex-wrap justify-center gap-6 sm:gap-8">
-              {profiles.map((p) => (
-                <li key={p.id}>
+              {profiles.map((p, i) => (
+                <li key={p.id} className={!managing && i >= limit ? "opacity-50" : undefined}>
                   <button disabled={pending} className="group w-28 sm:w-36" onClick={() => (managing ? setEditing(p) : start(() => chooseProfile(p.id)))}>
                     <span className="relative block">
                       <Avatar index={p.avatar} className="w-full border-4 border-transparent group-hover:border-white" />
                       {managing && <span className="absolute inset-0 grid place-items-center rounded bg-black/50"><Pencil size={32} /></span>}
+                      {!managing && i >= limit && <span className="absolute inset-0 grid place-items-center rounded bg-black/60"><Lock size={28} aria-label="Paused on your plan" /></span>}
                     </span>
                     <span className="mt-3 block truncate text-lg text-dim group-hover:text-white">{managing && <span className="sr-only">Edit </span>}{p.name}</span>
                     {p.kids && <span className="text-sm text-dim">Kids</span>}
                   </button>
                 </li>
               ))}
-              {profiles.length < 5 && (
+              {profiles.length < limit && (
                 <li><button className="w-28 sm:w-36" onClick={() => setEditing("new")}>
                   <span className="grid aspect-square w-full place-items-center rounded text-dim hover:bg-white hover:text-black"><Plus size={44} /></span>
                   <span className="mt-3 block text-lg text-dim">Add profile</span></button></li>

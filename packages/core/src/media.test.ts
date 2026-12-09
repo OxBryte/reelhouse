@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildThumbnailVtt, cueAt, estimateBytes, parseBlackdetect, parseProgress, parseThumbnailVtt,
+  buildThumbnailVtt, capPlaylist, cueAt, estimateBytes, parseBlackdetect, parseProgress, parseThumbnailVtt,
   parseVttTime, pickLadder, srtToVtt, subtitleLanguage, suggestMarkers, vttTime,
 } from "./media";
 
@@ -84,5 +84,19 @@ describe("WebVTT", () => {
     expect(subtitleLanguage("Film.fr.srt")).toEqual({ lang: "fr", auto: false });
     expect(subtitleLanguage("Film_DVD5.asr.srt")).toEqual({ lang: "en", auto: true });
     expect(subtitleLanguage("film.mp4")).toBeNull();
+  });
+});
+
+describe("capPlaylist", () => {
+  const master = ["#EXTM3U", "#EXT-X-VERSION:7", "#EXT-X-STREAM-INF:BANDWIDTH=3600000,RESOLUTION=1280x536", "720p/index.m3u8",
+    "#EXT-X-STREAM-INF:BANDWIDTH=1900000,RESOLUTION=960x402", "540p/index.m3u8", "#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x268", "360p/index.m3u8", ""].join("\n");
+  it("removes variants above the plan's cap", () => {
+    const out = capPlaylist(master, 540);
+    expect(out).not.toContain("720p");
+    expect(out).toContain("540p/index.m3u8");
+    expect(out.match(/STREAM-INF/g)).toHaveLength(2);
+  });
+  it("leaves everything when the cap allows it", () => {
+    expect(capPlaylist(master, 720)).toBe(master);
   });
 });

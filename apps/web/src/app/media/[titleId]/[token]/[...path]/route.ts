@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
+import { capPlaylist } from "@reelhouse/core/media";
+import { allowedRung } from "@reelhouse/core/plans";
 import { readToken } from "@/lib/media-token";
 import { mediaRoot } from "@/lib/media";
 
@@ -24,6 +26,8 @@ export async function GET(req: Request, { params }: Ctx) {
   if (!parts.length || parts.length > 3 || !parts.every((p) => SAFE.test(p) && p !== "..")) return new Response("Not found", { status: 404 });
   const type = TYPES[path.extname(parts.at(-1)!)];
   if (!type) return new Response("Not found", { status: 404 });
+  // Quality folders above the plan's cap are off limits, whatever the player asks for.
+  if (/^\d+p$/.test(parts[0]) && !allowedRung(parts[0], access.cap)) return new Response("Not on your plan", { status: 403 });
 
   // Subtitles uploaded in the studio sit beside the revisions, so a reconversion keeps them.
   const root = parts[0] === "uploads" ? path.join(mediaRoot(), titleId) : path.join(mediaRoot(), titleId, `r${access.revision}`);
@@ -48,6 +52,12 @@ export async function GET(req: Request, { params }: Ctx) {
     status = 206;
     headers.set("Content-Range", `bytes ${start}-${end}/${stat.size}`);
   }
+  if (parts.length === 1 && parts[0] === "master.m3u8") {
+    const text = capPlaylist(await fs.promises.readFile(file, "utf8"), access.cap);
+    headers.set("Content-Length", String(Buffer.byteLength(text)));
+    headers.delete("Accept-Ranges");
+    return new Response(req.method === "HEAD" ? null : text, { status: 200, headers });
+  }
   headers.set("Content-Length", String(end - start + 1));
   if (req.method === "HEAD") return new Response(null, { status, headers });
   const body = Readable.toWeb(fs.createReadStream(file, { start, end })) as ReadableStream;
@@ -55,3 +65,4 @@ export async function GET(req: Request, { params }: Ctx) {
 }
 
 export { GET as HEAD };
+

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Player } from "@/components/player";
 import { filmsFor, getFilm, similarFilms } from "@reelhouse/core/catalog";
 import { requireProfile } from "@/lib/session";
+import { requireMember } from "@/lib/access";
 import { getTitleState } from "@/lib/titles";
 import { getStream } from "@/lib/media";
 
@@ -13,12 +14,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Watch({ params, searchParams }: Props) {
-  const profile = await requireProfile();
+  const [{ access }, profile] = await Promise.all([requireMember(), requireProfile()]);
+  if (!access.ok) return null;
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const allowed = filmsFor(profile.kids);
   const film = allowed.find((f) => f.id === id);
   if (!film) notFound();
-  const [state, stream] = await Promise.all([getTitleState(profile.id, id), getStream(id)]);
+  const [state, stream] = await Promise.all([getTitleState(profile.id, id), getStream(id, access.plan.maxHeight)]);
   const inShow = query.showtime === "1";
   const queue = inShow && typeof query.next === "string"
     ? query.next.split(",").slice(0, 5).flatMap((q) => allowed.find((f) => f.id === q && f.id !== id) ?? [])

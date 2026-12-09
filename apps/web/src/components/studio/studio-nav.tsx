@@ -1,5 +1,5 @@
 "use client";
-import { Activity, Clapperboard, Cog, LayoutDashboard } from "lucide-react";
+import { Activity, Clapperboard, Cog, LayoutDashboard, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/studio", label: "Overview", icon: LayoutDashboard },
   { href: "/studio/films", label: "Library", icon: Clapperboard },
   { href: "/studio/jobs", label: "Conversions", icon: Cog },
+  { href: "/studio/members", label: "Members", icon: Users },
   { href: "/studio/activity", label: "Activity", icon: Activity },
 ];
 

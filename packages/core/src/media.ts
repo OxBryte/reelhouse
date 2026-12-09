@@ -218,3 +218,20 @@ export function subtitleLanguage(fileName: string): { lang: string; auto: boolea
   const code = parts.length > 2 ? parts.at(-2)! : "en";
   return /^[a-z]{2}$/.test(code) ? { lang: code, auto: false } : { lang: "en", auto: false };
 }
+
+/**
+ * Drops variants taller than the cap from an HLS master playlist. Each variant is a
+ * #EXT-X-STREAM-INF line followed by its URI, which starts with the rung folder ("720p/").
+ */
+export function capPlaylist(text: string, cap: number) {
+  const lines = text.split("\n");
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith("#EXT-X-STREAM-INF") && i + 1 < lines.length) {
+      const h = Number(/^(\d+)p\//.exec(lines[i + 1])?.[1]);
+      if (Number.isFinite(h) && h > cap) { i++; continue; }
+    }
+    out.push(lines[i]);
+  }
+  return out.join("\n");
+}
