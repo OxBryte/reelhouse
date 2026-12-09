@@ -45,6 +45,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {state.error && <p role="alert" className="text-alarm">{state.error}</p>}
           <button className="btn btn-main w-full disabled:opacity-60" disabled={pending}>{isNew ? "Create account" : "Sign in"}</button>
           {!isNew && <p className="text-center"><Link href="/forgot" className="text-dim hover:text-screen hover:underline">Forgot your password?</Link></p>}
+          {!isNew && <p className="text-center"><Link href="/tv/activate" className="text-dim hover:text-screen hover:underline">On a TV? Sign in with a code instead</Link></p>}
         </form>
         <p className="mt-6 text-dim">{isNew ? "Already have an account? " : "New to Reelhouse? "}
           <Link className="font-semibold text-screen underline underline-offset-4" href={isNew ? "/login" : "/signup"}>{isNew ? "Sign in" : "Create an account"}</Link></p>

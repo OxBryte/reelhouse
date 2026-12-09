@@ -52,9 +52,10 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   redirect("/profiles");
 }
 
-export async function signOut() {
+/** `tv` sends a TV back to its own sign-in screen. */
+export async function signOut(tv?: boolean | FormData) {
   await endSession();
-  redirect("/");
+  redirect(tv === true ? "/tv/activate" : "/");
 }
 
 const profileInput = z.object({
@@ -91,7 +92,8 @@ export async function deleteProfile(id: string) {
   revalidatePath("/profiles");
 }
 
-export async function chooseProfile(id: string) {
+/** `tv` keeps the person in TV mode afterwards. */
+export async function chooseProfile(id: string, tv = false) {
   const user = await requireUser();
   if (!z.uuid().safeParse(id).success) return;
   const all = await db.select({ id: profiles.id }).from(profiles).where(eq(profiles.userId, user.id)).orderBy(asc(profiles.createdAt));
@@ -100,9 +102,9 @@ export async function chooseProfile(id: string) {
   // After a downgrade, the newest profiles over the plan's limit are kept but can't be opened.
   const access = await getAccess(user);
   if (!access.ok) redirect("/plans");
-  if (index >= access.plan.profiles) redirect(`/profiles?locked=${access.plan.profiles}`);
+  if (index >= access.plan.profiles) redirect(`${tv ? "/tv" : ""}/profiles?locked=${access.plan.profiles}`);
   await setProfile(id);
-  redirect("/browse");
+  redirect(tv ? "/tv" : "/browse");
 }
 
 export async function setInList(titleId: string, saved: boolean) {

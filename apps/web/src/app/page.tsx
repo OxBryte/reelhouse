@@ -1,6 +1,8 @@
 import { Clock, Download, Film, Plus, Users } from "lucide-react";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { looksLikeTv } from "@reelhouse/core/spatial";
 import { GetStarted } from "@/components/get-started";
 import { Logo } from "@/components/logo";
 import { Row } from "@/components/row";
@@ -25,6 +27,8 @@ const QUESTIONS = [
 ];
 
 export default async function Landing() {
+  // TVs and streaming sticks get the remote-friendly version straight away.
+  if (looksLikeTv((await headers()).get("user-agent") ?? "")) redirect("/tv");
   if (await getUser()) redirect("/browse");
   const featured = FEATURED.map((id) => FILMS.find((f) => f.id === id)).filter((f) => f !== undefined);
   return (

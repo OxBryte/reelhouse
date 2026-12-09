@@ -7,7 +7,7 @@ import { requireMember } from "@/lib/access";
 import { getTitleState } from "@/lib/titles";
 import { getStream } from "@/lib/media";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ showtime?: string; next?: string | string[] }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ showtime?: string; next?: string | string[]; from?: string; t?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: getFilm((await params).id)?.name ?? "Watch" };
@@ -30,8 +30,8 @@ export default async function Watch({ params, searchParams }: Props) {
     <Player
       key={id} film={{ ...slim(film), video: film.video }} stream={stream}
       // A Showtime promises an end time, so its films always run from the start.
-      resumeAt={inShow ? 0 : state.position}
-      showtime={inShow} queue={(inShow ? queue : similarFilms(film, profile.kids, 1)).map(slim)}
+      resumeAt={inShow || query.t === "0" ? 0 : state.position}
+      showtime={inShow} exitTo={query.from === "tv" ? `/tv/title/${film.id}` : undefined} queue={(inShow ? queue : similarFilms(film, profile.kids, 1)).map(slim)}
     />
   );
 }

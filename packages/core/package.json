@@ -13,7 +13,8 @@
     "./media": "./src/media.ts",
     "./plans": "./src/plans.ts",
     "./recommend": "./src/recommend.ts",
-    "./party": "./src/party.ts"
+    "./party": "./src/party.ts",
+    "./spatial": "./src/spatial.ts"
   },
   "scripts": {
     "test": "vitest run",

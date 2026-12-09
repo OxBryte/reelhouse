@@ -362,3 +362,25 @@ export const partyMessages = pgTable(
   },
   (t) => [index("party_messages_party_idx").on(t.partyId, t.createdAt)],
 );
+
+// ---------------------------------------------------------------- TV sign-in
+
+/**
+ * Signing in a TV from a phone. The TV shows `code`; someone signed in on their phone types it
+ * and approves. The TV holds a secret (stored here only as its hash, `id`) and polls with it,
+ * so knowing the code alone can't take over the sign-in.
+ */
+export const tvLinks = pgTable(
+  "tv_links",
+  {
+    id: text("id").primaryKey(),
+    code: text("code").notNull(),
+    userAgent: text("user_agent"),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("tv_links_code_idx").on(t.code)],
+);

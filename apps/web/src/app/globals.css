@@ -80,3 +80,20 @@ video::cue {
 @media (prefers-reduced-motion: reduce) {
   .party-burst { animation-duration: 0.01s; animation-iteration-count: 1; opacity: 0; }
 }
+
+/* ---------------------------------------------------------------- TV mode */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.tv-screen { background: #0b0b0b; color: #fff; }
+.tv-screen [data-tv] { outline: none; transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+.tv-screen .tv-card:focus { transform: scale(1.08); box-shadow: 0 0 0 0.25vw #fff; z-index: 1; }
+.tv-pill { display: inline-flex; align-items: center; gap: 0.5vw; border-radius: 999px; padding: 0.5vw 1.2vw; color: rgb(255 255 255 / 0.8); }
+.tv-pill:focus, .tv-button:focus, .tv-key:focus { background: #fff; color: #000; transform: scale(1.06); }
+.tv-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6vw; border-radius: 0.4vw; background: rgb(255 255 255 / 0.15); padding: 0.8vw 2vw; font-size: 1.3vw; font-weight: 600; }
+.tv-key { display: grid; place-items: center; border-radius: 0.3vw; background: rgb(255 255 255 / 0.1); height: 3.2vw; font-size: 1.3vw; font-weight: 600; }
+.tv-fade { animation: tv-fade 0.4s ease; }
+@keyframes tv-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tv-screen [data-tv], .tv-fade { transition: none; animation: none; }
+  .tv-screen .tv-card:focus, .tv-pill:focus, .tv-button:focus, .tv-key:focus { transform: none; }
+}

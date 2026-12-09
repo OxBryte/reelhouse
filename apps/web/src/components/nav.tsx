@@ -1,5 +1,5 @@
 "use client";
-import { Bookmark, CircleUser, Clapperboard, Clock, House, LogOut, Search, SlidersHorizontal, Users } from "lucide-react";
+import { Bookmark, CircleUser, Clapperboard, Clock, House, LogOut, Search, SlidersHorizontal, Users, Tv } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -48,6 +48,7 @@ export function Nav({ name, avatar, kids, studio = false }: { name: string; avat
             <p className="font-semibold">{name}</p>
             <Link href="/profiles" className="hover:bg-curtain"><Users size={18} /> Switch profile</Link>
             {!kids && <Link href="/account" className="hover:bg-curtain"><CircleUser size={18} /> Account</Link>}
+            <Link href="/tv" className="hover:bg-curtain"><Tv size={18} /> TV mode</Link>
             {studio && <Link href="/studio" className="hover:bg-curtain"><SlidersHorizontal size={18} /> Studio</Link>}
             <button onClick={() => signOut()} className="hover:bg-curtain"><LogOut size={18} /> Sign out</button>
           </div>

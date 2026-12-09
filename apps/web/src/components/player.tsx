@@ -11,14 +11,14 @@ import { useScreenSlot } from "./use-screen-slot";
 import { useThumbnails } from "./use-thumbnails";
 
 type Item = { id: string; name: string; duration: number; backdrop: string | null };
-type Props = { film: Item & { video: string }; stream: Stream | null; resumeAt: number; showtime: boolean; queue: Item[] };
+type Props = { film: Item & { video: string }; stream: Stream | null; resumeAt: number; showtime: boolean; queue: Item[]; /** Where Back goes; the home page unless set. */ exitTo?: string };
 type Menu = null | "settings" | "subs";
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const SUBS_KEY = "rh_subs";
 const CREDITS_COUNTDOWN = 10;
 const NO_TRACKS: Stream["subtitles"] = [];
 
-export function Player({ film, stream, resumeAt, showtime, queue }: Props) {
+export function Player({ film, stream, resumeAt, showtime, queue, exitTo }: Props) {
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -93,9 +93,9 @@ export function Player({ film, stream, resumeAt, showtime, queue }: Props) {
   }, []);
   const leave = useCallback(() => {
     save();
-    router.push(showtime ? "/showtime" : "/browse");
+    router.push(exitTo ?? (showtime ? "/showtime" : "/browse"));
     router.refresh();
-  }, [router, save, showtime]);
+  }, [router, save, showtime, exitTo]);
   const playNext = useCallback(() => {
     if (!next) return;
     save();
@@ -176,7 +176,9 @@ export function Player({ film, stream, resumeAt, showtime, queue }: Props) {
         c: cycleSubs, i: () => setShowStats((s) => !s), s: () => { if (inIntro) skipIntro(); },
         Escape: () => { if (menu) setMenu(null); else if (!document.fullscreenElement) leave(); },
       };
-      const run = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      // TV remotes send their own names and codes for Back.
+      const back = ["GoBack", "BrowserBack"].includes(e.key) || e.keyCode === 461 || e.keyCode === 10009;
+      const run = back ? keys.Escape : keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (run) { e.preventDefault(); run(); }
     };
     const onFull = () => setFull(Boolean(document.fullscreenElement));
